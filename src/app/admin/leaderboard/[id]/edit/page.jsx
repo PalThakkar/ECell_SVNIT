@@ -5,7 +5,7 @@ import EntityForm from "@/components/admin/EntityForm";
 const fields = [
   {
     name: "event",
-    label: "Event Key",
+    label: "Event Key (controls which public leaderboard this entry appears on)",
     type: "text",
     required: true,
     placeholder: "lego-2025",
