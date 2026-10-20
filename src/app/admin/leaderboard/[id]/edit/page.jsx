@@ -5,10 +5,10 @@ import EntityForm from "@/components/admin/EntityForm";
 const fields = [
   {
     name: "event",
-    label: "Event Key (controls which public leaderboard this entry appears on)",
+    label: "Event Key",
     type: "text",
     required: true,
-    placeholder: "lego-2025",
+    placeholder: "e.g. lego-2025 or pitch-2026",
   },
   { name: "teamName", label: "Team Name", type: "text", required: true },
   { name: "points", label: "Points", type: "number", required: true },

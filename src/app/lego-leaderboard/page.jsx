@@ -10,16 +10,26 @@ export const dynamic = "force-dynamic";
 
 export default async function LegoLeaderboardPage() {
   const entries = await prisma.leaderboardEntry.findMany({
-    where: { event: "lego-2025" },
-    orderBy: [{ points: "desc" }, { teamName: "asc" }],
-    take: 10,
+    orderBy: [
+      { event: "asc" },
+      { points: "desc" },
+      { teamName: "asc" },
+    ],
   });
 
-  const leaderboardData = entries.map((entry, index) => ({
-    rank: index + 1,
-    teamName: entry.teamName,
-    points: entry.points,
-  }));
+  const events = Object.entries(
+    entries.reduce((grouped, entry) => {
+      grouped[entry.event] ||= [];
+      if (grouped[entry.event].length < 10) {
+        grouped[entry.event].push({
+          rank: grouped[entry.event].length + 1,
+          teamName: entry.teamName,
+          points: entry.points,
+        });
+      }
+      return grouped;
+    }, Object.create(null)),
+  ).map(([key, teams]) => ({ key, teams }));
 
-  return <LegoLeaderboardClient leaderboardData={leaderboardData} />;
+  return <LegoLeaderboardClient events={events} />;
 }

@@ -10,7 +10,7 @@ export default async function AdminLeaderboardPage() {
     })
   ).map((e) => ({
     ...e,
-    meta: `${e.event} · ${e.points} pts`,
+    meta: `${e.event} · ${e.points} points`,
   }));
 
   return (

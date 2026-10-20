@@ -1,23 +1,16 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { Trophy, Medal, Award} from "lucide-react";
 
-const LegoLeaderboardClient = ({ leaderboardData }) => {
-  // Live leaderboard data
-  /*
-  const leaderboardData = [
-    { rank: 1, teamName: "Team Alpha", points: 368 },
-    { rank: 2, teamName: "Tech Titans", points: 358 },
-    { rank: 3, teamName: "Innovation Squad", points: 352 },
-    { rank: 4, teamName: "Growth Hackers", points: 345 },
-    { rank: 5, teamName: "Startup Ninjas", points: 340 },
-    { rank: 6, teamName: "Code Warriors", points: 335 },
-    { rank: 7, teamName: "Dream Builders", points: 328 },
-    { rank: 8, teamName: "Pixel Pioneers", points: 322 },
-    { rank: 9, teamName: "Data Driven", points: 318 },
-    { rank: 10, teamName: "Future Founders", points: 312 },
-  ];
-  */
+const LegoLeaderboardClient = ({ events }) => {
+  const [selectedEvent, setSelectedEvent] = useState(events[0]?.key || "");
+  const selectedEventData = events.find((event) => event.key === selectedEvent);
+  const teams = selectedEventData?.teams || [];
+  const eventTitle = selectedEvent === "lego-2025"
+    ? "LEGO STARTUP"
+    : selectedEvent
+      ? selectedEvent.replace(/[-_]+/g, " ").toUpperCase()
+      : "EVENT LEADERBOARD";
 
   const getRankIcon = (rank) => {
     switch (rank) {
@@ -63,7 +56,7 @@ const LegoLeaderboardClient = ({ leaderboardData }) => {
             <div className="flex items-center justify-center gap-4 mb-6 animate-slide-down">
               <h1 className="text-5xl md:text-7xl font-black text-gray-900">
                 <span className="bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 bg-clip-text text-transparent">
-                  LEGO STARTUP
+                  {eventTitle}
                 </span>
               </h1>
             </div>
@@ -74,6 +67,23 @@ const LegoLeaderboardClient = ({ leaderboardData }) => {
             >
               Leaderboard
             </h2>
+
+            {events.length > 0 && (
+              <label className="mb-5 inline-flex flex-col items-start gap-2 text-sm font-semibold text-gray-700">
+                Select event
+                <select
+                  value={selectedEvent}
+                  onChange={(event) => setSelectedEvent(event.target.value)}
+                  className="min-w-64 rounded-xl border border-gray-300 bg-white px-4 py-3 text-base shadow-sm outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-200"
+                >
+                  {events.map((event) => (
+                    <option key={event.key} value={event.key}>
+                      {event.key.replace(/[-_]+/g, " ")}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
 
             <div
               className="flex items-center justify-center gap-4 animate-fade-in-up"
@@ -114,12 +124,12 @@ const LegoLeaderboardClient = ({ leaderboardData }) => {
                       Team Name
                     </th>
                     <th className="px-8 py-4 text-right text-sm font-bold text-gray-700 uppercase tracking-wider">
-                      Points
+                      Points  
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
-                  {leaderboardData.map((team, index) => (
+                  {teams.map((team, index) => (
                     <tr
                       key={team.rank}
                       className={`transition-all duration-300 hover:bg-yellow-50 animate-fade-in-up ${
@@ -162,13 +172,22 @@ const LegoLeaderboardClient = ({ leaderboardData }) => {
                       </td>
                     </tr>
                   ))}
+                  {teams.length === 0 && (
+                    <tr>
+                      <td colSpan={3} className="px-8 py-10 text-center text-gray-500">
+                        {selectedEvent
+                          ? "No leaderboard entries for this event yet."
+                          : "No leaderboard events have been added yet."}
+                      </td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>
           </div>
 
           {/* Week Progress Info */}
-          <div className="mt-12 grid md:grid-cols-4 gap-6">
+          {selectedEvent === "lego-2025" && <div className="mt-12 grid md:grid-cols-4 gap-6">
             {[
               { week: 1, phase: "Ideation & Validation", status: "live" },
               { week: 2, phase: "Business Model", status: "upcoming" },
@@ -201,7 +220,7 @@ const LegoLeaderboardClient = ({ leaderboardData }) => {
                 </div>
               </div>
             ))}
-          </div>
+          </div>}
         </div>
       </section>
 
