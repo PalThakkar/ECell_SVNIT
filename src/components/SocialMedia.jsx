@@ -10,14 +10,23 @@ import {
 } from "react-icons/bs";
 
 export const SocialMediaProfiles = [
-  { title: "Instagram", href: "https://www.instagram.com/ecell.svnit/", icon: BsInstagram },
+  {
+    title: "Instagram",
+    href: "https://www.instagram.com/ecell.svnit/",
+    icon: BsInstagram,
+  },
+  {
+    title: "YouTube",
+    href: "https://www.youtube.com/@E-CellSVNIT",
+    icon: BsYoutube,
+  },
   {
     title: "Facebook",
     href: "https://www.facebook.com/ecell.svnit/",
     icon: BsFacebook,
   },
   {
-    title: "linkedin",
+    title: "LinkedIn",
     href: "https://www.linkedin.com/company/e-cell-nit-surat/",
     icon: BsLinkedin,
   },

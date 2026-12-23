@@ -134,6 +134,7 @@ const RootLayoutInner = ({ children }) => {
   const shouldReduceMotion = useReducedMotion();
   const pathname = usePathname();
   const isHomePage = pathname === "/";
+  const isLinksPage = pathname === "/links" || pathname === "/linktree";
 
   useEffect(() => {
     function onClick(event) {
@@ -150,7 +151,7 @@ const RootLayoutInner = ({ children }) => {
 
   return (
     <MotionConfig transition={shouldReduceMotion ? { duration: 0 } : undefined}>
-      {!isHomePage && (
+      {!isHomePage && !isLinksPage && (
         <header>
           <div
             className="absolute left-0 right-0 top-2 z-40"
@@ -225,23 +226,23 @@ const RootLayoutInner = ({ children }) => {
       <motion.div
         layout
         style={{
-          borderTopLeftRadius: isHomePage ? 0 : 40,
-          borderTopRightRadius: isHomePage ? 0 : 40,
+          borderTopLeftRadius: isHomePage || isLinksPage ? 0 : 40,
+          borderTopRightRadius: isHomePage || isLinksPage ? 0 : 40,
         }}
         className={clsx(
           "relative flex flex-auto overflow-hidden bg-linear-to-br from-white via-gray-50 to-gray-100",
-          !isHomePage && "pt-14",
+          !isHomePage && !isLinksPage && "pt-14",
         )}
       >
         <motion.div
           layout
           className={clsx(
             "relative isolate flex w-full flex-col",
-            !isHomePage && "pt-9",
+            !isHomePage && !isLinksPage && "pt-9",
           )}
         >
           <main className="w-full flex-auto">{children}</main>
-          <Footer />
+          {!isLinksPage && <Footer />}
         </motion.div>
       </motion.div>
     </MotionConfig>
@@ -249,21 +250,27 @@ const RootLayoutInner = ({ children }) => {
 };
 
 const RootLayout = ({ children }) => {
-  const [loading, setLoading] = useState(true);
   const pathName = usePathname();
+  const isLinksPage = pathName === "/links" || pathName === "/linktree";
+  const [loading, setLoading] = useState(!isLinksPage);
 
   useEffect(() => {
+    if (isLinksPage) {
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     const timeout = setTimeout(() => {
       setLoading(false);
     }, 2000); // Matches your Loader duration
 
     return () => clearTimeout(timeout);
-  }, [pathName]);
+  }, [pathName, isLinksPage]);
 
   return (
     <>
-      {loading && <Loader />}
+      {!isLinksPage && loading && <Loader />}
       <RootLayoutInner key={pathName}>{children}</RootLayoutInner>
     </>
   );
